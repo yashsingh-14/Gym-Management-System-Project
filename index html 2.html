@@ -1,0 +1,4013 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4F46E5;
+            --secondary-color: #7C3AED;
+        }
+        
+        body {
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-images {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .image-layer {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            position: absolute;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+        }
+
+        .main-title {
+            color: #ffffff;
+            font-size: 5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-top: 1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        .motivational-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://example.com/path-to-image.jpg'); /* Replace with actual URL */
+            background-size: contain;
+            background-position: right center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-reverse {
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        /* Add glass morphism effect */
+        .main-title::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 400px;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .motivational-bg {
+                background-size: cover;
+                background-position: center;
+            }
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar {
+            backdrop-filter: blur(10px);
+            background: rgba(33, 37, 41, 0.8) !important;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-links a {
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .stat-card {
+            padding: 2rem;
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .testimonial-card {
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin: 1.5rem 0;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+        }
+
+        .fab-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+        }
+
+        .fab-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .fab-menu {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            display: none;
+        }
+
+        .fab-menu.active {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .fab-item {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .fab-item:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        .video-section {
+            background: linear-gradient(to right, #f8f9fa 50%, #e9ecef 50%);
+        }
+
+        .video-container {
+            position: relative;
+            padding: 2rem;
+        }
+
+        .video-container video {
+            width: 100%;
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .features-list .feature-item {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .management-card {
+            padding: 2rem;
+            border-radius: 1rem;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .management-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .feature-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+
+        .cta-section {
+            background: linear-gradient(45deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border-radius: 1rem;
+            margin: 2rem;
+        }
+
+        .member-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-inactive {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .action-btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+            margin: 0 0.25rem;
+        }
+
+        .feature-heading {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .plan-card {
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            height: 100%;
+            position: relative;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .plan-header {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-header.basic {
+            background: linear-gradient(45deg, #4F46E5, #6366F1);
+            color: white;
+        }
+
+        .plan-header.premium {
+            background: linear-gradient(45deg, #7C3AED, #8B5CF6);
+            color: white;
+        }
+
+        .plan-header.vip {
+            background: linear-gradient(45deg, #059669, #10B981);
+            color: white;
+        }
+
+        .price {
+            margin: 1rem 0;
+        }
+
+        .currency {
+            font-size: 1.5rem;
+            vertical-align: top;
+        }
+
+        .amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .duration {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .plan-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .plan-features i {
+            margin-right: 0.5rem;
+        }
+
+        .fa-check {
+            color: #059669;
+        }
+
+        .fa-times {
+            color: #DC2626;
+        }
+
+        .plan-footer {
+            margin-top: 1.5rem;
+        }
+
+        .popular {
+            border: 2px solid #7C3AED;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #7C3AED;
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .duration-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .duration-btn {
+            min-width: 120px;
+        }
+
+        .duration-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card-content h6 {
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card-content h2 {
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card-content p {
+            margin-bottom: 0;
+            font-size: 0.875rem;
+        }
+
+        .attendance-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .status-present {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-absent {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-late {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .schedule-section {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .class-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .class-card {
+            background: #f8f9fa;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .class-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .class-time {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .trainer {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        .class-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .spots-left {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        .my-bookings {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .booking-details {
+            padding: 1rem;
+        }
+
+        .details-container {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .meal-section {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .meal-section:last-child {
+            border-bottom: none;
+        }
+
+        .meal-items {
+            margin-top: 0.5rem;
+        }
+
+        .meal-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .consultation-details {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .consultation-details p {
+            margin-bottom: 0.5rem;
+        }
+
+        .consultation-details i {
+            width: 20px;
+            color: var(--primary-color);
+        }
+
+        .log-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .progress {
+            height: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .insight-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .insight-header i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        .circular-progress {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+
+        .progress-ring {
+            background: conic-gradient(var(--primary-color) 75%, #e9ecef 0);
+            border-radius: 50%;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .recommendation-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .recommendation-card .card-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .recommendation-card .card-header i {
+            margin-right: 0.5rem;
+        }
+
+        .exercise-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .exercise-item:last-child {
+            border-bottom: none;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-item i {
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+
+        .insights-sidebar {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border-radius: 0.5rem;
+        }
+
+        .insight-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+        }
+
+        .workout-overview {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .workout-stats {
+            margin-top: 1rem;
+        }
+
+        .workout-stats span {
+            margin-right: 1.5rem;
+            color: #6c757d;
+        }
+
+        .workout-stats i {
+            margin-right: 0.5rem;
+        }
+
+        .exercise-timeline {
+            position: relative;
+        }
+
+        .exercise-block {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .exercise-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .exercise-list li {
+            padding: 0.5rem 0;
+            color: #666;
+        }
+
+        .exercise-item {
+            background: #f8f9fa;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .exercise-progress {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .workout-notes {
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .notes-content p {
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-content i {
+            margin-right: 0.5rem;
+        }
+
+        .community-sidebar {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .category-list li {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .category-list li.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .category-list li i {
+            margin-right: 0.5rem;
+        }
+
+        .trainer-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .trainer-item img {
+            width: 40px;
+            height: 40px;
+            margin-right: 0.5rem;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-card.featured {
+            border: 2px solid var(--primary-color);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .post-header img {
+            width: 50px;
+            height: 50px;
+            margin-right: 1rem;
+        }
+
+        .transformation-images {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .transformation-images img {
+            width: 45%;
+            border-radius: 0.5rem;
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            color: #6c757d;
+        }
+
+        .post-stats span {
+            cursor: pointer;
+        }
+
+        .post-stats i {
+            margin-right: 0.5rem;
+        }
+
+        .topic-item {
+            background: #f8f9fa;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border-radius: 0.5rem;
+        }
+
+        .event-date {
+            text-align: center;
+            margin-right: 1rem;
+            min-width: 60px;
+        }
+
+        .event-date .day {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .event-date .month {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        .category-content {
+            padding: 1rem 0;
+        }
+
+        .post-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            color: var(--primary-color);
+            margin: 0.5rem 0;
+        }
+
+        .post-media {
+            margin: 1rem 0;
+        }
+
+        .post-media img {
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .qr-scanner-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        #qr-reader {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .status-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .status-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        .status-card h3 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .history-filters {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .analytic-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .analytic-card h4 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        /* Add these motivational image sections throughout your layout */
+        .motivation-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .motivation-card {
+            position: relative;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .motivation-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .motivation-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .motivation-card:hover .motivation-img {
+            opacity: 1;
+        }
+
+        .motivation-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+        }
+
+        .motivation-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .motivation-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .selected-plan {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .selected-plan p {
+            margin-bottom: 0.5rem;
+        }
+
+        .total-amount {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .card-details {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Add these styles inside your existing style tag */
+        .trainers-list {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .trainers-list.show {
+            display: block;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Add this right after your body tag -->
+    <div class="overlay" id="overlay"></div>
+    <div class="trainers-list" id="trainersList">
+        <h3>Our Trainers</h3>
+        <ul class="list-group">
+            <li class="list-group-item">John Doe - Strength Training</li>
+            <li class="list-group-item">Jane Smith - Yoga</li>
+            <li class="list-group-item">Mike Johnson - CrossFit</li>
+            <li class="list-group-item">Sarah Williams - Cardio</li>
+        </ul>
+        <button class="btn btn-secondary mt-3" onclick="toggleTrainers()">Close</button>
+    </div>
+
+    <!-- Add this script before closing body tag -->
+    <script>
+        function toggleTrainers() {
+            const trainersList = document.getElementById('trainersList');
+            const overlay = document.getElementById('overlay');
+            trainersList.classList.toggle('show');
+            overlay.classList.toggle('show');
+        }
+    </script>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">GYM MS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Members</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="toggleClasses()">Classes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="toggleTrainers()">Trainers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login regitration page.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link theme-toggle" href="#" id="themeToggle">
+                            <i class="fas fa-moon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="main-title">Power House Fitness</h1>
+            <p class="hero-subtitle">Transform Your Body, Transform Your Life</p>
+        </div>
+        <div class="hero-images">
+            <div class="image-layer">
+                <img src="assets/images/gym.jpeg" alt="Gym Equipment" class="hero-img">
+            </div>
+        </div>
+    </div>
+
+    <!-- Add after Hero Section -->
+    <div class="container-fluid video-section my-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 p-5">
+                <h2 class="display-4 fw-bold mb-4">Stream Live & On-Demand Workouts</h2>
+                <div class="features-list">
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-video text-primary me-2"></i>
+                        <span>Host live streaming sessions</span>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-play-circle text-primary me-2"></i>
+                        <span>Access on-demand workout library</span>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <i class="fas fa-mobile-alt text-primary me-2"></i>
+                        <span>Train anywhere with our mobile app</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary mt-3">Start Streaming</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="video-container">
+                    <video class="rounded-4 shadow-lg" autoplay muted loop>
+                        <source src="assets/19faf04cdb8768d17c51b36a609f8b88.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Our Features</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-3x mb-3"></i>
+                        <h5 class="card-title">Member Management</h5>
+                        <p class="card-text">Easily manage member profiles, subscriptions, and attendance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-dumbbell fa-3x mb-3"></i>
+                        <h5 class="card-title">Class Scheduling</h5>
+                        <p class="card-text">Organize and schedule fitness classes and track attendance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-3x mb-3"></i>
+                        <h5 class="card-title">Performance Tracking</h5>
+                        <p class="card-text">Monitor member progress and generate detailed reports.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add after Features Section -->
+    <div class="container my-5">
+        <h2 class="text-center mb-5">Comprehensive Gym Management System</h2>
+        
+        <!-- Basic Features -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="feature-heading"><i class="fas fa-star text-primary"></i> Basic Features</h3>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="management-card">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>User Management</h4>
+                    <ul class="feature-list">
+                        <li>Member registration & login</li>
+                        <li>Trainer accounts</li>
+                        <li>Admin dashboard</li>
+                        <li>Role-based access control</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" onclick="showUserManagement()">Manage Users</button>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="management-card">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h4>Membership Plans</h4>
+                    <ul class="feature-list">
+                        <li>Flexible plan creation</li>
+                        <li>Duration options</li>
+                        <li>Custom pricing</li>
+                        <li>Special offers</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" onclick="showMembershipPlans()">View Plans</button>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="management-card">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h4>Attendance Tracking</h4>
+                    <ul class="feature-list">
+                        <li>QR code check-in/out</li>
+                        <li>Attendance history</li>
+                        <li>Time tracking</li>
+                        <li>Reports generation</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" onclick="showAttendance()">Track Attendance</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Intermediate Features -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="feature-heading"><i class="fas fa-cog text-primary"></i> Intermediate Features</h3>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="management-card">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h4>Payment & Billing</h4>
+                    <ul class="feature-list">
+                        <li>Online payments</li>
+                        <li>Auto-billing</li>
+                        <li>Invoice generation</li>
+                        <li>Payment history</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" onclick="showPayments()">Manage Payments</button>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="management-card">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>Class Booking</h4>
+                    <ul class="feature-list">
+                        <li>Class schedule</li>
+                        <li>Online booking</li>
+                        <li>Waitlist management</li>
+                        <li>Cancellation handling</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" onclick="showClassBooking()">Book Classes</button>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="management-card">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h4>Diet & Nutrition</h4>
+                    <ul class="feature-list">
+                        <li>Personalized meal plans</li>
+                        <li>Nutrition tracking</li>
+                        <li>Diet consultation</li>
+                        <li>Progress monitoring</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" onclick="showDiet()">View Diet Plans</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Features -->
+        <div class="row">
+            <div class="col-12">
+                <h3 class="feature-heading"><i class="fas fa-rocket text-primary"></i> Advanced Features</h3>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="management-card">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h4>Live Virtual Classes</h4>
+                    <ul class="feature-list">
+                        <li>Live streaming</li>
+                        <li>Recording library</li>
+                        <li>Virtual trainer</li>
+                        <li>Interactive sessions</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" onclick="showVirtualClasses()">Join Live Class</button>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="management-card">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>AI Recommendations</h4>
+                    <ul class="feature-list">
+                        <li>Smart workout plans</li>
+                        <li>Progress analysis</li>
+                        <li>Goal tracking</li>
+                        <li>Personalized tips</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" onclick="showAIRecommendations()">Get Recommendations</button>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="management-card">
+                    <div class="card-icon mb-4">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h4>Community Forum</h4>
+                    <ul class="feature-list">
+                        <li>Discussion boards</li>
+                        <li>Success stories</li>
+                        <li>Tips sharing</li>
+                        <li>Expert advice</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" onclick="showCommunity()">Join Community</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- After Features Section -->
+    <div class="container my-5 stats-section">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <i class="fas fa-users fa-2x mb-3 text-primary"></i>
+                    <h2 class="counter" data-target="1000">0</h2>
+                    <p>Active Members</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <i class="fas fa-dumbbell fa-2x mb-3 text-primary"></i>
+                    <h2 class="counter" data-target="50">0</h2>
+                    <p>Expert Trainers</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check fa-2x mb-3 text-primary"></i>
+                    <h2 class="counter" data-target="100">0</h2>
+                    <p>Weekly Classes</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <i class="fas fa-trophy fa-2x mb-3 text-primary"></i>
+                    <h2 class="counter" data-target="500">0</h2>
+                    <p>Success Stories</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- After Stats Section -->
+    <div class="container my-5">
+        <h2 class="text-center mb-4">What Our Members Say</h2>
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="testimonial-card">
+                        <img src="https://via.placeholder.com/100" class="rounded-circle mb-3" alt="Member">
+                        <p class="testimonial-text">"This gym management system has completely transformed how I track my fitness journey. The interface is intuitive and the features are exactly what I needed!"</p>
+                        <h5>Sarah Johnson</h5>
+                        <p class="text-muted">Fitness Enthusiast</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="testimonial-card">
+                        <img src="https://via.placeholder.com/100" class="rounded-circle mb-3" alt="Member">
+                        <p class="testimonial-text">"As a trainer, this platform makes it incredibly easy to manage my clients and their progress. Highly recommended!"</p>
+                        <h5>Mike Thompson</h5>
+                        <p class="text-muted">Personal Trainer</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Add before Footer -->
+    <div class="cta-section py-5 my-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="display-4 fw-bold mb-3">Ready to Transform Your Fitness Business?</h2>
+                    <p class="lead mb-4">Join thousands of fitness professionals who are growing their business with our platform.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="#" class="btn btn-primary btn-lg">Get Started Free</a>
+                    <p class="mt-2 text-muted">No credit card required</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <p>Email: Powerhousefitness@gmail.com<br>Phone: 7021168196</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">About Us</a></li>
+                        <li><a href="#" class="text-white">Services</a></li>
+                        <li><a href="#" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('themeToggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            const html = document.documentElement;
+            const icon = this.querySelector('i');
+            
+            if (html.getAttribute('data-bs-theme') === 'dark') {
+                html.setAttribute('data-bs-theme', 'light');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                html.setAttribute('data-bs-theme', 'dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        });
+
+        // Animated counter
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const observerCallback = (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const count = +counter.innerText;
+                    const increment = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(() => observerCallback([entry]), 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(observerCallback, {
+            threshold: 0.5
+        });
+
+        counters.forEach(counter => observer.observe(counter));
+
+        function toggleFabMenu() {
+            const fabMenu = document.querySelector('.fab-menu');
+            fabMenu.classList.toggle('active');
+        }
+
+        // Function placeholders for feature buttons
+        function showUserManagement() {
+            // Show user management modal/page
+            new bootstrap.Modal(document.getElementById('memberModal')).show();
+        }
+
+        function showMembershipPlans() {
+            new bootstrap.Modal(document.getElementById('membershipModal')).show();
+        }
+
+        function showAttendance() {
+            new bootstrap.Modal(document.getElementById('attendanceModal')).show();
+            initAttendanceChart();
+        }
+
+        function showPayments() {
+            alert('Payment & Billing feature coming soon!');
+        }
+
+        function showClassBooking() {
+            alert('Class Booking feature coming soon!');
+        }
+
+        function showDiet() {
+            alert('Diet & Nutrition feature coming soon!');
+        }
+
+        function showVirtualClasses() {
+            alert('Live Virtual Classes feature coming soon!');
+        }
+
+        function showAIRecommendations() {
+            alert('AI Recommendations feature coming soon!');
+        }
+
+        function showCommunity() {
+            alert('Community Forum feature coming soon!');
+        }
+    </script>
+
+    <!-- Add before closing body tag -->
+    <div class="fab-container">
+        <button class="fab-button" onclick="toggleFabMenu()">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="fab-menu">
+            <a href="tel:+1234567890" class="fab-item">
+                <i class="fas fa-phone"></i>
+            </a>
+            <a href="mailto:info@gymms.com" class="fab-item">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="#" class="fab-item">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Add this modal code before the closing body tag -->
+    <div class="modal fade" id="memberModal" tabindex="-1" aria-labelledby="memberModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="memberModalLabel">Member Management</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Search and Filter Section -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" id="memberSearch" placeholder="Search members...">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <select class="form-select" id="memberFilter">
+                                <option value="all">All Members</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Members List -->
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Member ID</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>Plan</th>
+                                    <th>Join Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersList">
+                                <!-- Member rows will be dynamically added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="addMemberBtn">Add New Member</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Member Modal -->
+    <div class="modal fade" id="addMemberModal" tabindex="-1" aria-labelledby="addMemberModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addMemberModalLabel">Add New Member</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addMemberForm">
+                        <div class="mb-3">
+                            <label for="memberName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="memberName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="memberEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="memberEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="memberPlan" class="form-label">Membership Plan</label>
+                            <select class="form-select" id="memberPlan" required>
+                                <option value="">Select a plan</option>
+                                <option value="basic">Basic</option>
+                                <option value="premium">Premium</option>
+                                <option value="vip">VIP</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="submitMember">Add Member</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this to your existing script section -->
+    <script>
+        // Sample member data (replace with your actual data source)
+        const members = [
+            { id: 'M001', name: 'John Doe', status: 'active', plan: 'Premium', joinDate: '2024-01-15' },
+            { id: 'M002', name: 'Jane Smith', status: 'active', plan: 'Basic', joinDate: '2024-02-01' },
+            { id: 'M003', name: 'Mike Johnson', status: 'inactive', plan: 'VIP', joinDate: '2023-12-10' },
+            { id: 'M004', name: 'Sarah Williams', status: 'pending', plan: 'Premium', joinDate: '2024-03-01' }
+        ];
+
+        // Update the member management card click handler
+        document.querySelector('.feature-card').addEventListener('click', function() {
+            displayMembers(members);
+            new bootstrap.Modal(document.getElementById('memberModal')).show();
+        });
+
+        // Function to display members
+        function displayMembers(membersList) {
+            const tbody = document.getElementById('membersList');
+            tbody.innerHTML = '';
+
+            membersList.forEach(member => {
+                const row = `
+                    <tr>
+                        <td>${member.id}</td>
+                        <td>${member.name}</td>
+                        <td><span class="member-status status-${member.status}">${member.status}</span></td>
+                        <td>${member.plan}</td>
+                        <td>${member.joinDate}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary action-btn" onclick="editMember('${member.id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger action-btn" onclick="deleteMember('${member.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Search functionality
+        document.getElementById('memberSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredMembers = members.filter(member => 
+                member.name.toLowerCase().includes(searchTerm) || 
+                member.id.toLowerCase().includes(searchTerm)
+            );
+            displayMembers(filteredMembers);
+        });
+
+        // Filter functionality
+        document.getElementById('memberFilter').addEventListener('change', function(e) {
+            const filterValue = e.target.value;
+            const filteredMembers = filterValue === 'all' 
+                ? members 
+                : members.filter(member => member.status === filterValue);
+            displayMembers(filteredMembers);
+        });
+
+        // Add new member
+        document.getElementById('addMemberBtn').addEventListener('click', function() {
+            new bootstrap.Modal(document.getElementById('addMemberModal')).show();
+        });
+
+        document.getElementById('submitMember').addEventListener('click', function() {
+            const name = document.getElementById('memberName').value;
+            const email = document.getElementById('memberEmail').value;
+            const plan = document.getElementById('memberPlan').value;
+
+            if (name && email && plan) {
+                const newMember = {
+                    id: `M${String(members.length + 1).padStart(3, '0')}`,
+                    name: name,
+                    status: 'active',
+                    plan: plan,
+                    joinDate: new Date().toISOString().split('T')[0]
+                };
+
+                members.push(newMember);
+                displayMembers(members);
+                bootstrap.Modal.getInstance(document.getElementById('addMemberModal')).hide();
+                document.getElementById('addMemberForm').reset();
+            }
+        });
+
+        // Edit and Delete functions
+        function editMember(id) {
+            // Implement edit functionality
+            alert(`Edit member ${id}`);
+        }
+
+        function deleteMember(id) {
+            if (confirm('Are you sure you want to delete this member?')) {
+                const index = members.findIndex(m => m.id === id);
+                if (index !== -1) {
+                    members.splice(index, 1);
+                    displayMembers(members);
+                }
+            }
+        }
+    </script>
+
+    <!-- Add this modal code before the closing body tag -->
+    <div class="modal fade" id="membershipModal" tabindex="-1" aria-labelledby="membershipModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="membershipModalLabel">Membership Plans</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <!-- Basic Plan -->
+                        <div class="col-md-4">
+                            <div class="plan-card">
+                                <div class="plan-header basic">
+                                    <h4>Basic Plan</h4>
+                                    <div class="price">
+                                        <span class="currency">₹</span>
+                                        <span class="amount">999</span>
+                                        <span class="duration">/month</span>
+                                    </div>
+                                </div>
+                                <div class="plan-features">
+                                    <ul>
+                                        <li><i class="fas fa-check"></i> Access to gym equipment</li>
+                                        <li><i class="fas fa-check"></i> Basic workout plan</li>
+                                        <li><i class="fas fa-check"></i> Locker facility</li>
+                                        <li><i class="fas fa-times"></i> Personal trainer</li>
+                                        <li><i class="fas fa-times"></i> Diet consultation</li>
+                                    </ul>
+                                </div>
+                                <div class="plan-footer">
+                                    <button class="btn btn-outline-primary w-100" onclick="selectPlan('Basic', 999)">Select Plan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Premium Plan -->
+                        <div class="col-md-4">
+                            <div class="plan-card popular">
+                                <div class="popular-badge">Most Popular</div>
+                                <div class="plan-header premium">
+                                    <h4>Premium Plan</h4>
+                                    <div class="price">
+                                        <span class="currency">₹</span>
+                                        <span class="amount">1,999</span>
+                                        <span class="duration">/month</span>
+                                    </div>
+                                </div>
+                                <div class="plan-features">
+                                    <ul>
+                                        <li><i class="fas fa-check"></i> All Basic features</li>
+                                        <li><i class="fas fa-check"></i> Personal trainer (2 sessions/week)</li>
+                                        <li><i class="fas fa-check"></i> Diet consultation</li>
+                                        <li><i class="fas fa-check"></i> Group classes</li>
+                                        <li><i class="fas fa-check"></i> Protein shake (1/day)</li>
+                                    </ul>
+                                </div>
+                                <div class="plan-footer">
+                                    <button class="btn btn-primary w-100" onclick="selectPlan('Premium', 1999)">Select Plan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VIP Plan -->
+                        <div class="col-md-4">
+                            <div class="plan-card">
+                                <div class="plan-header vip">
+                                    <h4>VIP Plan</h4>
+                                    <div class="price">
+                                        <span class="currency">₹</span>
+                                        <span class="amount">3,999</span>
+                                        <span class="duration">/month</span>
+                                    </div>
+                                </div>
+                                <div class="plan-features">
+                                    <ul>
+                                        <li><i class="fas fa-check"></i> All Premium features</li>
+                                        <li><i class="fas fa-check"></i> Unlimited trainer sessions</li>
+                                        <li><i class="fas fa-check"></i> Spa access</li>
+                                        <li><i class="fas fa-check"></i> Swimming pool</li>
+                                        <li><i class="fas fa-check"></i> Steam & sauna</li>
+                                    </ul>
+                                </div>
+                                <div class="plan-footer">
+                                    <button class="btn btn-outline-primary w-100" onclick="selectPlan('VIP', 3999)">Select Plan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Duration Selection -->
+                    <div class="mt-5">
+                        <h5>Select Duration & Save More</h5>
+                        <div class="duration-options mt-3">
+                            <button class="btn btn-outline-primary me-2 duration-btn" data-months="1" data-discount="0">
+                                1 Month
+                                <small class="d-block">No discount</small>
+                            </button>
+                            <button class="btn btn-outline-primary me-2 duration-btn" data-months="3" data-discount="10">
+                                3 Months
+                                <small class="d-block">Save 10%</small>
+                            </button>
+                            <button class="btn btn-outline-primary me-2 duration-btn" data-months="6" data-discount="15">
+                                6 Months
+                                <small class="d-block">Save 15%</small>
+                            </button>
+                            <button class="btn btn-outline-primary duration-btn" data-months="12" data-discount="25">
+                                12 Months
+                                <small class="d-block">Save 25%</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to your existing script section -->
+    <script>
+        // Variables (declared once)
+        let selectedPlan = null;
+        let selectedDuration = 1;
+        let selectedDiscount = 0;
+
+        // Functions (declared once)
+        function resetSelection() {
+            selectedPlan = null;
+            selectedDuration = 1;
+            selectedDiscount = 0;
+        }
+
+        function selectPlan(plan, amount) {
+            selectedPlan = { name: plan, amount: amount };
+            updatePrice();
+        }
+
+        function updatePrice() {
+            if (selectedPlan) {
+                const basePrice = selectedPlan.amount;
+                const months = selectedDuration;
+                const discount = selectedDiscount;
+                const totalBeforeDiscount = basePrice * months;
+                const discountAmount = (totalBeforeDiscount * discount) / 100;
+                const finalPrice = totalBeforeDiscount - discountAmount;
+                alert(`Total: ₹${finalPrice.toLocaleString('en-IN')}`);
+            }
+        }
+    </script>
+
+    <!-- Add this modal code before the closing body tag -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="paymentModalLabel">Payment & Billing Management</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Payment Statistics -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-card-content">
+                                    <h6>Total Revenue</h6>
+                                    <h2>₹1,25,000</h2>
+                                    <p class="text-success"><i class="fas fa-arrow-up"></i> 15% this month</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-card-content">
+                                    <h6>Pending Payments</h6>
+                                    <h2>₹15,500</h2>
+                                    <p class="text-danger">8 members</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-card-content">
+                                    <h6>Due This Week</h6>
+                                    <h2>₹28,000</h2>
+                                    <p class="text-warning">12 renewals</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-card-content">
+                                    <h6>Recent Payments</h6>
+                                    <h2>₹45,000</h2>
+                                    <p class="text-success">Last 7 days</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Actions -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Search by member name or ID...">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-success me-2" onclick="recordPayment()">
+                                <i class="fas fa-plus"></i> Record Payment
+                            </button>
+                            <button class="btn btn-primary" onclick="generateInvoice()">
+                                <i class="fas fa-file-invoice"></i> Generate Invoice
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment History Table -->
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Member</th>
+                                    <th>Plan</th>
+                                    <th>Amount</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Payment Method</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentList">
+                                <tr>
+                                    <td>INV-001</td>
+                                    <td>Arjun Patel</td>
+                                    <td>Premium</td>
+                                    <td>₹1,999</td>
+                                    <td>15 Mar 2024</td>
+                                    <td><span class="badge bg-success">Paid</span></td>
+                                    <td>UPI</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="viewInvoice('INV-001')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-success" onclick="sendReceipt('INV-001')">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>INV-002</td>
+                                    <td>Priya Sharma</td>
+                                    <td>Basic</td>
+                                    <td>₹999</td>
+                                    <td>18 Mar 2024</td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td>Pending</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning" onclick="sendReminder('INV-002')">
+                                            <i class="fas fa-bell"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>INV-003</td>
+                                    <td>Rahul Verma</td>
+                                    <td>VIP</td>
+                                    <td>₹3,999</td>
+                                    <td>20 Mar 2024</td>
+                                    <td><span class="badge bg-danger">Overdue</span></td>
+                                    <td>Pending</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-danger" onclick="sendReminder('INV-003')">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record Payment Modal -->
+    <div class="modal fade" id="recordPaymentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Record New Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="paymentForm">
+                        <div class="mb-3">
+                            <label class="form-label">Member</label>
+                            <select class="form-select" required>
+                                <option value="">Select Member</option>
+                                <option value="1">Arjun Patel</option>
+                                <option value="2">Priya Sharma</option>
+                                <option value="3">Rahul Verma</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Amount (₹)</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Payment Method</label>
+                            <select class="form-select" required>
+                                <option value="">Select Payment Method</option>
+                                <option value="upi">UPI</option>
+                                <option value="card">Card</option>
+                                <option value="cash">Cash</option>
+                                <option value="netbanking">Net Banking</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Payment Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitPayment()">Record Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to your existing script section -->
+    <script>
+        // Update the payment management button click handler
+        function showPayments() {
+            new bootstrap.Modal(document.getElementById('paymentModal')).show();
+        }
+
+        function recordPayment() {
+            new bootstrap.Modal(document.getElementById('recordPaymentModal')).show();
+        }
+
+        function submitPayment() {
+            alert('Payment recorded successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('recordPaymentModal')).hide();
+        }
+
+        function generateInvoice() {
+            alert('Generating invoice...');
+        }
+
+        function viewInvoice(invoiceId) {
+            alert(`Viewing invoice ${invoiceId}`);
+        }
+
+        function sendReceipt(invoiceId) {
+            alert(`Sending receipt for invoice ${invoiceId}`);
+        }
+
+        function sendReminder(invoiceId) {
+            alert(`Sending payment reminder for invoice ${invoiceId}`);
+        }
+    </script>
+
+    <!-- Add this modal code before the closing body tag -->
+    <div class="modal fade" id="classBookingModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Class Schedule & Booking</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Schedule Navigation -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <input type="date" class="form-control" id="scheduleDate">
+                                <button class="btn btn-primary" onclick="filterSchedule()">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-select" id="classFilter">
+                                <option value="all">All Classes</option>
+                                <option value="yoga">Yoga</option>
+                                <option value="zumba">Zumba</option>
+                                <option value="cardio">Cardio</option>
+                                <option value="strength">Strength Training</option>
+                                <option value="boxing">Boxing</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-select" id="trainerFilter">
+                                <option value="all">All Trainers</option>
+                                <option value="1">Rajesh Kumar (Yoga)</option>
+                                <option value="2">Anjali Singh (Zumba)</option>
+                                <option value="3">Deepak Sharma (Boxing)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Class Schedule -->
+                    <div class="row">
+                        <!-- Morning Classes -->
+                        <div class="col-md-6 mb-4">
+                            <div class="schedule-section">
+                                <h5><i class="fas fa-sun"></i> Morning Classes</h5>
+                                <div class="class-grid">
+                                    <div class="class-card">
+                                        <div class="class-time">6:00 AM - 7:00 AM</div>
+                                        <h6>Power Yoga</h6>
+                                        <p class="trainer">Rajesh Kumar</p>
+                                        <div class="class-details">
+                                            <span class="badge bg-primary">Beginner Friendly</span>
+                                            <span class="spots-left">12 spots left</span>
+                                        </div>
+                                        <button class="btn btn-outline-primary btn-sm mt-2" onclick="bookClass('PY001')">
+                                            Book Now
+                                        </button>
+                                    </div>
+
+                                    <div class="class-card">
+                                        <div class="class-time">7:30 AM - 8:30 AM</div>
+                                        <h6>Cardio Blast</h6>
+                                        <p class="trainer">Priya Verma</p>
+                                        <div class="class-details">
+                                            <span class="badge bg-warning">Intermediate</span>
+                                            <span class="spots-left">8 spots left</span>
+                                        </div>
+                                        <button class="btn btn-outline-primary btn-sm mt-2" onclick="bookClass('CB001')">
+                                            Book Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Evening Classes -->
+                        <div class="col-md-6 mb-4">
+                            <div class="schedule-section">
+                                <h5><i class="fas fa-moon"></i> Evening Classes</h5>
+                                <div class="class-grid">
+                                    <div class="class-card">
+                                        <div class="class-time">6:00 PM - 7:00 PM</div>
+                                        <h6>Zumba Fitness</h6>
+                                        <p class="trainer">Anjali Singh</p>
+                                        <div class="class-details">
+                                            <span class="badge bg-success">All Levels</span>
+                                            <span class="spots-left">15 spots left</spa n>
+                                        </div>
+                                        <button class="btn btn-outline-primary btn-sm mt-2" onclick="bookClass('ZF001')">
+                                            Book Now
+                                        </button>
+                                    </div>
+
+                                    <div class="class-card">
+                                        <div class="class-time">7:30 PM - 8:30 PM</div>
+                                        <h6>Boxing</h6>
+                                        <p class="trainer">Deepak Sharma</p>
+                                        <div class="class-details">
+                                            <span class="badge bg-danger">Advanced</span>
+                                            <span class="spots-left">5 spots left</span>
+                                        </div>
+                                        <button class="btn btn-outline-primary btn-sm mt-2" onclick="bookClass('BX001')">
+                                            Book Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Bookings -->
+                    <div class="my-bookings mt-4">
+                        <h5 class="mb-3">My Bookings</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Class</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Trainer</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Power Yoga</td>
+                                        <td>16 Mar 2024</td>
+                                        <td>6:00 AM - 7:00 AM</td>
+                                        <td>Rajesh Kumar</td>
+                                        <td><span class="badge bg-success">Confirmed</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-danger" onclick="cancelBooking('PY001')">
+                                                Cancel
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Zumba Fitness</td>
+                                        <td>17 Mar 2024</td>
+                                        <td>6:00 PM - 7:00 PM</td>
+                                        <td>Anjali Singh</td>
+                                        <td><span class="badge bg-warning">Waitlist</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-danger" onclick="cancelBooking('ZF001')">
+                                                Cancel
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to your existing script section -->
+    <script>
+        // Update the class booking button click handler
+        function showClassBooking() {
+            new bootstrap.Modal(document.getElementById('classBookingModal')).show();
+        }
+
+        // Class data storage
+        const classData = {
+            'PY001': {
+                name: 'Power Yoga',
+                time: '6:00 AM - 7:00 AM',
+                trainer: 'Rajesh Kumar',
+                spots: 12
+            },
+            'CB001': {
+                name: 'Cardio Blast',
+                time: '7:30 AM - 8:30 AM',
+                trainer: 'Priya Verma',
+                spots: 8
+            },
+            'ZF001': {
+                name: 'Zumba Fitness',
+                time: '6:00 PM - 7:00 PM',
+                trainer: 'Anjali Singh',
+                spots: 15
+            },
+            'BX001': {
+                name: 'Boxing',
+                time: '7:30 PM - 8:30 PM',
+                trainer: 'Deepak Sharma',
+                spots: 5
+            }
+        };
+
+        let currentBooking = null;
+
+        function bookClass(classId) {
+            currentBooking = {
+                id: classId,
+                ...classData[classId],
+                date: document.getElementById('scheduleDate').value || new Date().toISOString().split('T')[0]
+            };
+
+            // Fill booking confirmation modal
+            const detailsContainer = document.querySelector('.details-container');
+            detailsContainer.innerHTML = `
+                <div class="row mb-3">
+                    <div class="col-5 text-muted">Class:</div>
+                    <div class="col-7 fw-bold">${currentBooking.name}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-5 text-muted">Date:</div>
+                    <div class="col-7">${formatDate(currentBooking.date)}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-5 text-muted">Time:</div>
+                    <div class="col-7">${currentBooking.time}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-5 text-muted">Trainer:</div>
+                    <div class="col-7">${currentBooking.trainer}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-5 text-muted">Spots Left:</div>
+                    <div class="col-7">${currentBooking.spots} available</div>
+                </div>
+            `;
+
+            // Show confirmation modal
+            new bootstrap.Modal(document.getElementById('bookingConfirmModal')).show();
+        }
+
+        function confirmBooking() {
+            if (!currentBooking) return;
+
+            // Add to My Bookings table
+            const bookingsTable = document.querySelector('.my-bookings tbody');
+            const newBooking = `
+                <tr id="booking-${currentBooking.id}">
+                    <td>${currentBooking.name}</td>
+                    <td>${formatDate(currentBooking.date)}</td>
+                    <td>${currentBooking.time}</td>
+                    <td>${currentBooking.trainer}</td>
+                    <td><span class="badge bg-success">Confirmed</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="cancelBooking('${currentBooking.id}')">
+                            Cancel
+                        </button>
+                    </td>
+                </tr>
+            `;
+            bookingsTable.insertAdjacentHTML('afterbegin', newBooking);
+
+            // Update spots left
+            classData[currentBooking.id].spots--;
+            updateSpotsDisplay(currentBooking.id);
+
+            // Show success message
+            showToast('Success!', `You have successfully booked ${currentBooking.name} class.`);
+
+            // Close confirmation modal
+            bootstrap.Modal.getInstance(document.getElementById('bookingConfirmModal')).hide();
+            currentBooking = null;
+        }
+
+        function cancelBooking(bookingId) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                // Remove from My Bookings table
+                document.getElementById(`booking-${bookingId}`).remove();
+
+                // Update spots left
+                classData[bookingId].spots++;
+                updateSpotsDisplay(bookingId);
+
+                showToast('Cancelled', 'Your booking has been cancelled.');
+            }
+        }
+
+        function updateSpotsDisplay(classId) {
+            const classCard = document.querySelector(`[onclick="bookClass('${classId}')"]`).parentNode;
+            const spotsElement = classCard.querySelector('.spots-left');
+            spotsElement.textContent = `${classData[classId].spots} spots left`;
+
+            // Disable booking if no spots left
+            if (classData[classId].spots === 0) {
+                classCard.querySelector('button').disabled = true;
+                classCard.querySelector('button').textContent = 'Full';
+            }
+        }
+
+        function formatDate(dateString) {
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-IN', options);
+        }
+
+        // Toast notification
+        function showToast(title, message) {
+            const toastHTML = `
+                <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                    <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="toast-header">
+                            <strong class="me-auto">${title}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                        </div>
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', toastHTML);
+            setTimeout(() => {
+                document.querySelector('.toast').remove();
+            }, 3000);
+        }
+    </script>
+
+    <!-- Add this modal code before the closing body tag -->
+    <div class="modal fade" id="dietModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Diet & Nutrition Tracker</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Nutrition Stats -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-card-content">
+                                    <h6>Daily Calories</h6>
+                                    <h2>2,100</h2>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                    <p class="text-muted">Target: 2,800 kcal</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-card-content">
+                                    <h6>Protein</h6>
+                                    <h2>85g</h2>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"></div>
+                                    </div>
+                                    <p class="text-muted">Target: 130g</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-card-content">
+                                    <h6>Water Intake</h6>
+                                    <h2>2.5L</h2>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: 80%"></div>
+                                    </div>
+                                    <p class="text-muted">Target: 3.0L</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-card-content">
+                                    <h6>Weight Progress</h6>
+                                    <h2>75 kg</h2>
+                                    <p class="text-success">
+                                        <i class="fas fa-arrow-down"></i> 2kg this month
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meal Plan -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Today's Meal Plan</h5>
+                                    <button class="btn btn-sm btn-primary" onclick="showMealPlanner()">
+                                        <i class="fas fa-edit"></i> Customize Plan
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <!-- Breakfast -->
+                                    <div class="meal-section mb-4">
+                                        <h6><i class="fas fa-sun"></i> Breakfast (8:00 AM)</h6>
+                                        <div class="meal-items">
+                                            <div class="meal-item">
+                                                <span>Oatmeal with Fruits</span>
+                                                <span class="text-muted">320 kcal</span>
+                                            </div>
+                                            <div class="meal-item">
+                                                <span>Boiled Eggs (2)</span>
+                                                <span class="text-muted">140 kcal</span>
+                                            </div>
+                                            <div class="meal-item">
+                                                <span>Green Tea</span>
+                                                <span class="text-muted">2 kcal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Lunch -->
+                                    <div class="meal-section mb-4">
+                                        <h6><i class="fas fa-utensils"></i> Lunch (1:00 PM)</h6>
+                                        <div class="meal-items">
+                                            <div class="meal-item">
+                                                <span>Brown Rice</span>
+                                                <span class="text-muted">150 kcal</span>
+                                            </div>
+                                            <div class="meal-item">
+                                                <span>Dal (Lentils)</span>
+                                                <span class="text-muted">180 kcal</span>
+                                            </div>
+                                            <div class="meal-item">
+                                                <span>Mixed Vegetables</span>
+                                                <span class="text-muted">120 kcal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dinner -->
+                                    <div class="meal-section">
+                                        <h6><i class="fas fa-moon"></i> Dinner (8:00 PM)</h6>
+                                        <div class="meal-items">
+                                            <div class="meal-item">
+                                                <span>Grilled Chicken</span>
+                                                <span class="text-muted">250 kcal</span>
+                                            </div>
+                                            <div class="meal-item">
+                                                <span>Quinoa</span>
+                                                <span class="text-muted">120 kcal</span>
+                                            </div>
+                                            <div class="meal-item">
+                                                <span>Greek Salad</span>
+                                                <span class="text-muted">90 kcal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nutrition Consultation -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Nutrition Consultation</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="next-consultation mb-4">
+                                        <h6>Next Consultation</h6>
+                                        <div class="consultation-details">
+                                            <p><i class="fas fa-calendar"></i> March 18, 2024</p>
+                                            <p><i class="fas fa-clock"></i> 2:00 PM</p>
+                                            <p><i class="fas fa-user"></i> Dr. Meera Patel</p>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm mt-2" onclick="rescheduleConsultation()">
+                                            Reschedule
+                                        </button>
+                                    </div>
+                                    <div class="consultation-history">
+                                        <h6>Previous Consultations</h6>
+                                        <div class="consultation-log">
+                                            <div class="log-item">
+                                                <span>March 4, 2024</span>
+                                                <button class="btn btn-link btn-sm" onclick="viewNotes('1')">View Notes</button>
+                                            </div>
+                                            <div class="log-item">
+                                                <span>February 18, 2024</span>
+                                                <button class="btn btn-link btn-sm" onclick="viewNotes('2')">View Notes</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Tracking -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Progress Tracking</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="progressChart" height="100"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to your existing script section -->
+    <script>
+        // Update the diet button click handler
+        function showDiet() {
+            new bootstrap.Modal(document.getElementById('dietModal')).show();
+            initProgressChart();
+        }
+
+        function initProgressChart() {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Weight (kg)',
+                        data: [78, 77, 76, 75.5, 75, 74.5],
+                        borderColor: 'rgb(75, 192, 192)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            });
+        }
+
+        function showMealPlanner() {
+            alert('Opening meal planner customization...');
+        }
+
+        function rescheduleConsultation() {
+            alert('Opening consultation scheduling calendar...');
+        }
+
+        function viewNotes(consultationId) {
+            alert(`Viewing consultation notes for session ${consultationId}`);
+        }
+    </script>
+
+    <!-- Add this modal code before the closing body tag -->
+    <div class="modal fade" id="aiRecommendationsModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">AI Fitness Recommendations</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- AI Assistant Header -->
+                    <div class="ai-assistant-header mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h4>Hello, Arjun! 👋</h4>
+                                <p class="text-muted">Based on your recent activity and goals, here are your personalized recommendations:</p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-primary" onclick="updatePreferences()">
+                                    <i class="fas fa-sliders-h"></i> Update Preferences
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Insights -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="insight-card">
+                                <div class="insight-header">
+                                    <i class="fas fa-bullseye"></i>
+                                    <h5>Goal Progress</h5>
+                                </div>
+                                <div class="progress-stats">
+                                    <div class="circular-progress">
+                                        <div class="progress-ring">
+                                            <span class="progress-value">75%</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress-details">
+                                        <p>Weight Loss Goal: -10kg</p>
+                                        <p>Current Progress: -7.5kg</p>
+                                        <p class="text-success">On track to reach goal by June 2024</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="insight-card">
+                                <div class="insight-header">
+                                    <i class="fas fa-chart-line"></i>
+                                    <h5>Performance Analysis</h5>
+                                </div>
+                                <div class="performance-stats">
+                                    <canvas id="performanceChart" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Recommendations -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <div class="recommendations-section">
+                                <h5 class="mb-4">Personalized Recommendations</h5>
+                                
+                                <!-- Workout Recommendations -->
+                                <div class="recommendation-card">
+                                    <div class="card-header">
+                                        <i class="fas fa-dumbbell"></i>
+                                        <h6>Today's Workout Plan</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="workout-plan">
+                                            <div class="exercise-item">
+                                                <span class="exercise-name">Bench Press</span>
+                                                <span class="exercise-detail">3 sets × 12 reps (↑ from last session)</span>
+                                            </div>
+                                            <div class="exercise-item">
+                                                <span class="exercise-name">Squats</span>
+                                                <span class="exercise-detail">4 sets × 10 reps (maintain weight)</span>
+                                            </div>
+                                            <div class="exercise-item">
+                                                <span class="exercise-name">HIIT Cardio</span>
+                                                <span class="exercise-detail">20 minutes (intensity: high)</span>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-outline-primary btn-sm mt-3" onclick="viewFullWorkout()">
+                                            View Full Workout
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Nutrition Recommendations -->
+                                <div class="recommendation-card mt-4">
+                                    <div class="card-header">
+                                        <i class="fas fa-apple-alt"></i>
+                                        <h6>Nutrition Adjustments</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="nutrition-tips">
+                                            <div class="tip-item">
+                                                <i class="fas fa-arrow-up text-success"></i>
+                                                <span>Increase protein intake by 20g</span>
+                                            </div>
+                                            <div class="tip-item">
+                                                <i class="fas fa-arrow-down text-danger"></i>
+                                                <span>Reduce carb intake in evening meals</span>
+                                            </div>
+                                            <div class="tip-item">
+                                                <i class="fas fa-plus text-info"></i>
+                                                <span>Add BCAAs before workout</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <!-- Weekly Insights -->
+                            <div class="insights-sidebar">
+                                <h5 class="mb-3">Weekly Insights</h5>
+                                <div class="insight-item">
+                                    <div class="insight-icon bg-success">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h6>Strength Improvement</h6>
+                                        <p>15% increase in lifting capacity</p>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon bg-warning">
+                                        <i class="fas fa-bed"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h6>Recovery Needed</h6>
+                                        <p>Consider rest day tomorrow</p>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon bg-info">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <div class="insight-content">
+                                        <h6>Cardio Progress</h6>
+                                        <p>Endurance up by 20%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to your existing script section -->
+    <script>
+        function showAIRecommendations() {
+            new bootstrap.Modal(document.getElementById('aiRecommendationsModal')).show();
+            initPerformanceChart();
+        }
+
+        function initPerformanceChart() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Performance Score',
+                        data: [75, 82, 79, 85, 88, 87, 90],
+                        borderColor: 'rgb(75, 192, 192)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            });
+        }
+
+        function updatePreferences() {
+            alert('Opening preferences editor...');
+        }
+
+        function viewFullWorkout() {
+            alert('Opening detailed workout plan...');
+        }
+    </script>
+
+    <!-- Add this modal for full workout plan -->
+    <div class="modal fade" id="fullWorkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Your Personalized Workout Plan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Workout Overview -->
+                    <div class="workout-overview mb-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-bullseye"></i> Today's Focus</h6>
+                                <p class="text-primary">Chest & Core + HIIT Cardio</p>
+                                <div class="workout-stats">
+                                    <span><i class="fas fa-clock"></i> 75 mins</span>
+                                    <span><i class="fas fa-fire"></i> 450-500 kcal</span>
+                                    <span><i class="fas fa-dumbbell"></i> Intermediate</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <button class="btn btn-outline-primary me-2" onclick="downloadWorkout()">
+                                    <i class="fas fa-download"></i> Download PDF
+                                </button>
+                                <button class="btn btn-primary" onclick="startWorkout()">
+                                    <i class="fas fa-play"></i> Start Workout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Workout Schedule -->
+                    <div class="workout-schedule mb-4">
+                        <h6 class="mb-3">Exercise Schedule</h6>
+                        <div class="exercise-timeline">
+                            <!-- Warm Up -->
+                            <div class="exercise-block">
+                                <div class="block-header">
+                                    <h6>Warm Up</h6>
+                                    <span>10 mins</span>
+                                </div>
+                                <div class="block-content">
+                                    <ul class="exercise-list">
+                                        <li>Dynamic stretching - 5 mins</li>
+                                        <li>Light cardio (jogging/jumping jacks) - 3 mins</li>
+                                        <li>Mobility exercises - 2 mins</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Main Workout -->
+                            <div class="exercise-block">
+                                <div class="block-header">
+                                    <h6>Main Workout</h6>
+                                    <span>45 mins</span>
+                                </div>
+                                <div class="block-content">
+                                    <div class="exercise-details">
+                                        <div class="exercise-item">
+                                            <div class="exercise-info">
+                                                <h6>1. Bench Press</h6>
+                                                <p>3 sets × 12 reps</p>
+                                                <div class="exercise-meta">
+                                                    <span>Weight: 60kg</span>
+                                                    <span>Rest: 90s</span>
+                                                    <button class="btn btn-link btn-sm" onclick="showForm('bench-press')">
+                                                        View Form
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="exercise-progress">
+                                                <i class="fas fa-arrow-up text-success"></i>
+                                                <span>Increase weight by 2.5kg</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="exercise-item">
+                                            <div class="exercise-info">
+                                                <h6>2. Incline Dumbbell Press</h6>
+                                                <p>3 sets × 10 reps</p>
+                                                <div class="exercise-meta">
+                                                    <span>Weight: 22kg each</span>
+                                                    <span>Rest: 60s</span>
+                                                    <button class="btn btn-link btn-sm" onclick="showForm('incline-press')">
+                                                        View Form
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="exercise-progress">
+                                                <i class="fas fa-equals text-warning"></i>
+                                                <span>Maintain current weight</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="exercise-item">
+                                            <div class="exercise-info">
+                                                <h6>3. Cable Flyes</h6>
+                                                <p>3 sets × 15 reps</p>
+                                                <div class="exercise-meta">
+                                                    <span>Weight: 15kg each side</span>
+                                                    <span>Rest: 45s</span>
+                                                    <button class="btn btn-link btn-sm" onclick="showForm('cable-flyes')">
+                                                        View Form
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="exercise-progress">
+                                                <i class="fas fa-arrow-up text-success"></i>
+                                                <span>Focus on form</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- HIIT Cardio -->
+                            <div class="exercise-block">
+                                <div class="block-header">
+                                    <h6>HIIT Cardio</h6>
+                                    <span>15 mins</span>
+                                </div>
+                                <div class="block-content">
+                                    <div class="hiit-rounds">
+                                        <p>4 rounds of:</p>
+                                        <ul class="exercise-list">
+                                            <li>Burpees - 30s</li>
+                                            <li>Mountain Climbers - 30s</li>
+                                            <li>Rest - 30s</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cool Down -->
+                            <div class="exercise-block">
+                                <div class="block-header">
+                                    <h6>Cool Down</h6>
+                                    <span>5 mins</span>
+                                </div>
+                                <div class="block-content">
+                                    <ul class="exercise-list">
+                                        <li>Static stretching</li>
+                                        <li>Deep breathing exercises</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes & Tips -->
+                    <div class="workout-notes">
+                        <h6>Trainer's Notes</h6>
+                        <div class="notes-content">
+                            <p><i class="fas fa-info-circle text-primary"></i> Focus on controlled movements and proper form</p>
+                            <p><i class="fas fa-exclamation-triangle text-warning"></i> If experiencing shoulder discomfort, reduce weights</p>
+                            <p><i class="fas fa-tint text-info"></i> Stay hydrated - aim for 500ml water during workout</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to your existing script section -->
+    <script>
+        // Update the viewFullWorkout function
+        function viewFullWorkout() {
+            new bootstrap.Modal(document.getElementById('fullWorkoutModal')).show();
+        }
+
+        function downloadWorkout() {
+            alert('Downloading workout plan as PDF...');
+        }
+
+        function startWorkout() {
+            alert('Starting guided workout session...');
+        }
+
+        function showForm(exercise) {
+            alert(`Showing proper form video for ${exercise}...`);
+        }
+    </script>
+
+    <!-- Add this modal code before the closing body tag -->
+    <div class="modal fade" id="communityModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Fitness Community Forum</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Community Navigation -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Search discussions...">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button class="btn btn-success" onclick="createPost()">
+                                <i class="fas fa-plus"></i> New Post
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Area -->
+                    <div class="row">
+                        <!-- Left Sidebar - Categories -->
+                        <div class="col-md-3">
+                            <div class="community-sidebar">
+                                <h6>Categories</h6>
+                                <ul class="category-list">
+                                    <li class="active">
+                                        <i class="fas fa-fire"></i> Trending
+                                        <span class="badge bg-primary">15</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-trophy"></i> Success Stories
+                                        <span class="badge bg-success">8</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-dumbbell"></i> Workout Tips
+                                        <span class="badge bg-info">24</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-apple-alt"></i> Nutrition
+                                        <span class="badge bg-warning">12</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-question-circle"></i> Q&A
+                                        <span class="badge bg-secondary">31</span>
+                                    </li>
+                                </ul>
+
+                                <h6 class="mt-4">Expert Trainers</h6>
+                                <div class="trainer-list">
+                                    <div class="trainer-item">
+                                        <img src="https://via.placeholder.com/40" class="rounded-circle">
+                                        <span>Rajesh Kumar</span>
+                                        <span class="badge bg-success">Live</span>
+                                    </div>
+                                    <div class="trainer-item">
+                                        <img src="https://via.placeholder.com/40" class="rounded-circle">
+                                        <span>Priya Sharma</span>
+                                    </div>
+                                    <div class="trainer-item">
+                                        <img src="https://via.placeholder.com/40" class="rounded-circle">
+                                        <span>Amit Singh</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Content - Posts -->
+                        <div class="col-md-6">
+                            <!-- Featured Success Story -->
+                            <div class="post-card featured">
+                                <div class="post-header">
+                                    <img src="https://via.placeholder.com/50" class="rounded-circle">
+                                    <div class="post-info">
+                                        <h6>Amazing Transformation Journey! 💪</h6>
+                                        <span class="text-muted">Posted by Rahul M. • 2 days ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <p>Lost 20kg in 6 months following the gym's program! Swipe to see my transformation...</p>
+                                    <div class="transformation-images">
+                                        <img src="https://via.placeholder.com/200" alt="Before">
+                                        <img src="https://via.placeholder.com/200" alt="After">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Regular Posts -->
+                            <div class="post-card">
+                                <div class="post-header">
+                                    <img src="https://via.placeholder.com/50" class="rounded-circle">
+                                    <div class="post-info">
+                                        <h6>Quick HIIT Workout Tips</h6>
+                                        <span class="text-muted">Posted by Coach Anjali • 1 day ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <p>Here are my top 5 HIIT exercises for maximum calorie burn...</p>
+                                </div>
+                            </div>
+
+                            <div class="post-card">
+                                <div class="post-header">
+                                    <img src="https://via.placeholder.com/50" class="rounded-circle">
+                                    <div class="post-info">
+                                        <h6>Protein-Rich Indian Meals</h6>
+                                        <span class="text-muted">Posted by Nutrition Expert Priya • 3 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <p>Check out these high-protein Indian recipes perfect for muscle gain...</p>
+                                    <div class="post-stats">
+                                        <span><i class="fas fa-heart"></i> 89</span>
+                                        <span><i class="fas fa-comment"></i> 15</span>
+                                        <span><i class="fas fa-share"></i> Share</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Sidebar - Trending & Events -->
+                        <div class="col-md-3">
+                            <div class="community-sidebar">
+                                <h6>Trending Topics</h6>
+                                <div class="trending-topics">
+                                    <div class="topic-item">
+                                        <span class="topic-tag">#TransformationTuesday</span>
+                                        <span class="post-count">125 posts</span>
+                                    </div>
+                                    <div class="topic-item">
+                                        <span class="topic-tag">#MealPrep</span>
+                                        <span class="post-count">89 posts</span>
+                                    </div>
+                                    <div class="topic-item">
+                                        <span class="topic-tag">#WorkoutMotivation</span>
+                                        <span class="post-count">234 posts</span>
+                                    </div>
+                                </div>
+
+                                <h6 class="mt-4">Upcoming Events</h6>
+                                <div class="event-list">
+                                    <div class="event-item">
+                                        <div class="event-date">
+                                            <span class="day">15</span>
+                                            <span class="month">MAR</span>
+                                        </div>
+                                        <div class="event-info">
+                                            <h6>Yoga Workshop</h6>
+                                            <p>With Master Yogi Ramesh</p>
+                                        </div>
+                                    </div>
+                                    <div class="event-item">
+                                        <div class="event-date">
+                                            <span class="day">20</span>
+                                            <span class="month">MAR</span>
+                                        </div>
+                                        <div class="event-info">
+                                            <h6>Nutrition Seminar</h6>
+                                            <p>Healthy Eating Habits</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to your existing script section -->
+    <script>
+        function showCommunity() {
+            new bootstrap.Modal(document.getElementById('communityModal')).show();
+        }
+
+        function createPost() {
+            alert('Opening new post editor...');
+        }
+    </script>
+
+    <!-- Add this modal for category view -->
+    <div class="modal fade" id="categoryModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="categoryTitle">Category: Workout Tips</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Category Navigation -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Search in this category...">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button class="btn btn-success" onclick="createCategoryPost()">
+                                <i class="fas fa-plus"></i> New Post
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category Content -->
+                    <div class="category-content">
+                        <!-- Featured Posts -->
+                        <div class="post-card featured">
+                            <div class="post-header">
+                                <img src="https://via.placeholder.com/50" class="rounded-circle">
+                                <div class="post-info">
+                                    <h6>Complete Guide: Perfect Form for Basic Exercises</h6>
+                                    <span class="text-muted">By Coach Rajesh • Pinned Post</span>
+                                </div>
+                                <span class="badge bg-primary ms-auto">Featured</span>
+                            </div>
+                            <div class="post-content">
+                                <p>Essential guide for beginners: proper form for squats, deadlifts, and bench press...</p>
+                                <div class="post-media">
+                                    <img src="https://via.placeholder.com/600x300" class="img-fluid rounded">
+                                </div>
+                                <div class="post-stats">
+                                    <span><i class="fas fa-heart"></i> 325</span>
+                                    <span><i class="fas fa-comment"></i> 48</span>
+                                    <span><i class="fas fa-bookmark"></i> Save</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Regular Posts -->
+                        <div class="post-grid">
+                            <div class="post-card">
+                                <div class="post-header">
+                                    <img src="https://via.placeholder.com/50" class="rounded-circle">
+                                    <div class="post-info">
+                                        <h6>5 Common Mistakes in Deadlifts</h6>
+                                        <span class="text-muted">By Priya S. • 2 days ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <p>Watch out for these common mistakes that could lead to injury...</p>
+                                    <div class="post-stats">
+                                        <span><i class="fas fa-heart"></i> 156</span>
+                                        <span><i class="fas fa-comment"></i> 23</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="post-card">
+                                <div class="post-header">
+                                    <img src="https://via.placeholder.com/50" class="rounded-circle">
+                                    <div class="post-info">
+                                        <h6>Home Workout: No Equipment Needed</h6>
+                                        <span class="text-muted">By Amit K. • 1 day ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <p>Full body workout routine you can do at home without any equipment...</p>
+                                    <div class="post-stats">
+                                        <span><i class="fas fa-heart"></i> 208</span>
+                                        <span><i class="fas fa-comment"></i> 34</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="post-card">
+                                <div class="post-header">
+                                    <img src="https://via.placeholder.com/50" class="rounded-circle">
+                                    <div class="post-info">
+                                        <h6>Best Pre-workout Stretches</h6>
+                                        <span class="text-muted">By Coach Deepak • 3 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-content">
+                                    <p>Essential stretches to prevent injury and improve performance...</p>
+                                    <div class="post-stats">
+                                        <span><i class="fas fa-heart"></i> 89</span>
+                                        <span><i class="fas fa-comment"></i> 12</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Stats -->
+                        <div class="category-stats mt-4">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="stat-card">
+                                        <h6>Total Posts</h6>
+                                        <h3>1,234</h3>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-card">
+                                        <h6>Active Members</h6>
+                                        <h3>456</h3>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-card">
+                                        <h6>Expert Contributors</h6>
+                                        <h3>28</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to your existing script section -->
+    <script>
+        // Update the category click handler in your existing community script
+        function showCategory(categoryName) {
+            document.getElementById('categoryTitle').textContent = `Category: ${categoryName}`;
+            new bootstrap.Modal(document.getElementById('categoryModal')).show();
+        }
+
+        function createCategoryPost() {
+            alert('Opening new post editor for this category...');
+        }
+
+        // Update your category list click handlers
+        document.querySelectorAll('.category-list li').forEach(item => {
+            item.addEventListener('click', function() {
+                const categoryName = this.textContent.trim().split('\n')[0];
+                showCategory(categoryName);
+            });
+        });
+    </script>
+
+    <!-- Add this modal for attendance tracking -->
+    <div class="modal fade" id="attendanceModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Attendance Tracking</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Quick Actions -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="qr-scanner-section">
+                                <h6>Quick Check-in/out</h6>
+                                <div class="qr-container">
+                                    <div id="qr-reader"></div>
+                                    <button class="btn btn-primary mt-3" onclick="startScanner()">
+                                        <i class="fas fa-qrcode"></i> Scan QR Code
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="manual-check">
+                                <h6>Manual Check-in</h6>
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control" placeholder="Enter Member ID">
+                                    <button class="btn btn-success" onclick="manualCheckIn()">
+                                        <i class="fas fa-sign-in-alt"></i> Check In
+                                    </button>
+                                </div>
+                                <div class="current-status">
+                                    <h6>Current Status</h6>
+                                    <div class="status-cards">
+                                        <div class="status-card">
+                                            <h3>45</h3>
+                                            <p>Members Present</p>
+                                        </div>
+                                        <div class="status-card">
+                                            <h3>12</h3>
+                                            <p>In Classes</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance History -->
+                    <div class="attendance-history">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6>Recent Check-ins</h6>
+                            <div class="history-filters">
+                                <input type="date" class="form-control" id="historyDate">
+                                <select class="form-select" id="memberFilter">
+                                    <option value="all">All Members</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="generateReport()">
+                                    <i class="fas fa-file-export"></i> Export Report
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Member ID</th>
+                                        <th>Name</th>
+                                        <th>Check-in Time</th>
+                                        <th>Check-out Time</th>
+                                        <th>Duration</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>MEM001</td>
+                                        <td>
+                                            <img src="https://via.placeholder.com/30" class="rounded-circle me-2">
+                                            Rahul Sharma
+                                        </td>
+                                        <td>09:15 AM</td>
+                                        <td>10:45 AM</td>
+                                        <td>1h 30m</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info" onclick="viewDetails('MEM001')">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>MEM002</td>
+                                        <td>
+                                            <img src="https://via.placeholder.com/30" class="rounded-circle me-2">
+                                            Priya Patel
+                                        </td>
+                                        <td>10:00 AM</td>
+                                        <td>-</td>
+                                        <td>1h 15m</td>
+                                        <td><span class="badge bg-primary">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-warning" onclick="checkOut('MEM002')">
+                                                <i class="fas fa-sign-out-alt"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Section -->
+                    <div class="attendance-analytics mt-4">
+                        <h6>Attendance Analytics</h6>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <canvas id="attendanceChart"></canvas>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="analytics-cards">
+                                    <div class="analytic-card">
+                                        <h4>85%</h4>
+                                        <p>Average Attendance</p>
+                                    </div>
+                                    <div class="analytic-card">
+                                        <h4>1.5 hrs</h4>
+                                        <p>Avg. Duration</p>
+                                    </div>
+                                    <div class="analytic-card">
+                                        <h4>250</h4>
+                                        <p>Monthly Visits</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to your existing script section -->
+    <script>
+        function startScanner() {
+            // Implement QR code scanning functionality
+            alert('Starting QR code scanner...');
+        }
+
+        function manualCheckIn() {
+            alert('Processing manual check-in...');
+        }
+
+        function generateReport() {
+            alert('Generating attendance report...');
+        }
+
+        function viewDetails(memberId) {
+            alert(`Viewing details for member ${memberId}`);
+        }
+
+        function checkOut(memberId) {
+            alert(`Processing check-out for member ${memberId}`);
+        }
+
+        function initAttendanceChart() {
+            const ctx = document.getElementById('attendanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Daily Attendance',
+                        data: [45, 52, 49, 60, 55, 48, 42],
+                        borderColor: 'rgb(75, 192, 192)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+    <!-- Add these motivational image sections throughout your layout -->
+    <div class="motivation-section">
+        <div class="motivation-card">
+            <img src="assets/transform-1.png" alt="Transformation Journey" class="motivation-img">
+            <div class="motivation-text">
+                <h3>Your Journey Begins Here</h3>
+                <p>Every rep, every set, shapes your future self</p>
+            </div>
+        </div>
+        
+        <div class="motivation-card">
+            <img src="assets/sculpt-2.png" alt="Self Creation" class="motivation-img">
+            <div class="motivation-text">
+                <h3>Create Your Best Self</h3>
+                <p>You are the sculptor of your own body</p>
+            </div>
+        </div>
+        
+        <div class="motivation-card">
+            <img src="assets/progress-3.png" alt="Progress Journey" class="motivation-img">
+            <div class="motivation-text">
+                <h3>Progress Over Perfection</h3>
+                <p>Small steps lead to big changes</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this modal for membership registration -->
+    <div class="modal fade" id="membershipRegistrationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Complete Your Membership Registration</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="selected-plan-details mb-4">
+                        <h6>Selected Plan</h6>
+                        <div class="plan-summary"></div>
+                    </div>
+                    <form id="membershipForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="memberName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="memberEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" id="memberPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address *</label>
+                            <textarea class="form-control" id="memberAddress" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <h6>Payment Details</h6>
+                            <div class="card-details">
+                                <div class="mb-3">
+                                    <label class="form-label">Card Number *</label>
+                                    <input type="text" class="form-control" id="cardNumber" required maxlength="16" placeholder="1234 5678 9012 3456">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Expiry Date *</label>
+                                        <input type="text" class="form-control" id="cardExpiry" required placeholder="MM/YY">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">CVV *</label>
+                                        <input type="password" class="form-control" id="cardCvv" required maxlength="3" placeholder="123">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="processPayment()">Complete Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this HTML before closing body tag -->
+    <div class="modal fade" id="classesModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Fitness Classes</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Ongoing Classes -->
+                    <div class="mb-4">
+                        <h6 class="text-danger mb-3">Ongoing Classes</h6>
+                        <div class="list-group">
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Yoga Flow</h6>
+                                        <small class="text-muted">Instructor: Sarah Wilson</small>
+                                    </div>
+                                    <span class="badge bg-success">In Progress</span>
+                                </div>
+                                <small class="text-muted">Studio Room 1 • 10:00 AM - 11:00 AM</small>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">HIIT Training</h6>
+                                        <small class="text-muted">Instructor: Mike Johnson</small>
+                                    </div>
+                                    <span class="badge bg-success">In Progress</span>
+                                </div>
+                                <small class="text-muted">Main Gym Floor • 10:30 AM - 11:30 AM</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Classes -->
+                    <div>
+                        <h6 class="text-primary mb-3">Upcoming Classes</h6>
+                        <div class="list-group">
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Spinning</h6>
+                                        <small class="text-muted">Instructor: John Davis</small>
+                                    </div>
+                                    <span class="badge bg-warning">Starts in 30min</span>
+                                </div>
+                                <small class="text-muted">Spin Studio • 11:00 AM - 12:00 PM</small>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Zumba</h6>
+                                        <small class="text-muted">Instructor: Maria Garcia</small>
+                                    </div>
+                                    <span class="badge bg-info">2:00 PM</span>
+                                </div>
+                                <small class="text-muted">Dance Studio • 2:00 PM - 3:00 PM</small>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">CrossFit</h6>
+                                        <small class="text-muted">Instructor: Alex Thompson</small>
+                                    </div>
+                                    <span class="badge bg-info">3:30 PM</span>
+                                </div>
+                                <small class="text-muted">CrossFit Box • 3:30 PM - 4:30 PM</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this script before closing body tag -->
+    <script>
+    function toggleClasses() {
+        const classesModal = new bootstrap.Modal(document.getElementById('classesModal'));
+        classesModal.show();
+    }
+    </script>
+
+    <!-- Add this payment modal HTML before closing body tag -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Payment Process</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="payment-summary mb-4">
+                        <h6>Plan Summary</h6>
+                        <div class="card p-3 bg-light">
+                            <div class="d-flex justify-content-between">
+                                <span>Selected Plan:</span>
+                                <span id="selectedPlanName" class="fw-bold"></span>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <span>Amount:</span>
+                                <span id="selectedPlanAmount" class="fw-bold"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <h6>Select Payment Method</h6>
+                        <div class="accordion mt-3" id="paymentAccordion">
+                            <!-- UPI Payment -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#upiPayment">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/UPI-Logo-vector.svg/100px-UPI-Logo-vector.svg.png" alt="UPI" style="height: 30px; margin-right: 10px;">
+                                        UPI Payment
+                                    </button>
+                                </h2>
+                                <div id="upiPayment" class="accordion-collapse collapse show" data-bs-parent="#paymentAccordion">
+                                    <div class="accordion-body">
+                                        <input type="text" class="form-control" placeholder="Enter UPI ID (e.g., name@upi)">
+                                        <button class="btn btn-primary mt-3">Pay with UPI</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Payment -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cardPayment">
+                                        <i class="fas fa-credit-card me-2"></i> Credit/Debit Card
+                                    </button>
+                                </h2>
+                                <div id="cardPayment" class="accordion-collapse collapse" data-bs-parent="#paymentAccordion">
+                                    <div class="accordion-body">
+                                        <div class="mb-3">
+                                            <input type="text" class="form-control" placeholder="Card Number">
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col">
+                                                <input type="text" class="form-control" placeholder="MM/YY">
+                                            </div>
+                                            <div class="col">
+                                                <input type="text" class="form-control" placeholder="CVV">
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary">Pay with Card</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Net Banking -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#netBanking">
+                                        <i class="fas fa-university me-2"></i> Net Banking
+                                    </button>
+                                </h2>
+                                <div id="netBanking" class="accordion-collapse collapse" data-bs-parent="#paymentAccordion">
+                                    <div class="accordion-body">
+                                        <select class="form-select mb-3">
+                                            <option selected>Select Bank</option>
+                                            <option>SBI</option>
+                                            <option>HDFC</option>
+                                            <option>ICICI</option>
+                                            <option>Axis Bank</option>
+                                        </select>
+                                        <button class="btn btn-primary">Pay with Net Banking</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update the selectPlan function in your scripts -->
+    <script>
+    function selectPlan(planName, amount) {
+        // Update payment modal with selected plan details
+        document.getElementById('selectedPlanName').textContent = planName + ' Plan';
+        document.getElementById('selectedPlanAmount').textContent = '₹' + amount;
+        
+        // Show payment modal
+        const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+        paymentModal.show();
+    }
+    </script>
+</body>
+</html>
